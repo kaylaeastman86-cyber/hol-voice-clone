@@ -44,6 +44,7 @@ except Exception as e:
     log(f"  Model load FAILED: {e}")
     import traceback
     log(traceback.format_exc()[:1000])
+    sys.exit(1)
 
 voice_ref = r"C:\Users\kayla\OneDrive\Claude Folder For Agent\voice-samples\kayla-voice-reference.mp3"
 output_wav = r"C:\Users\kayla\OneDrive\Claude Folder For Agent\voice-samples\kayla-voice-clone-test.wav"
