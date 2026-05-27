@@ -1,0 +1,7 @@
+# HOL Voice runtime artifacts — voice samples and generated audio/video
+data/
+__pycache__/
+*.pyc
+*.log
+voice-clone-notc-log.txt
+voice-clone-cmd-log.txt

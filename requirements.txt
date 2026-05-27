@@ -1,0 +1,5 @@
+# HOL Voice web app — additional deps on top of your existing XTTS install.
+# Do NOT reinstall torch or coqui-tts here (already pinned to working versions).
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
