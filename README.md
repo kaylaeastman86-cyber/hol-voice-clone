@@ -4,8 +4,10 @@ Voice cloning for House of Lushella demo videos using Coqui XTTS v2 (free, local
 
 ## Files
 
-- `voice-clone-notc.py` — Main script: blocks torchcodec, loads XTTS v2, generates WAV in Kayla's voice
-- `run-voice-clone.bat` — Double-click runner
+- `voice-clone-notc.py` — Main test script: blocks torchcodec, loads XTTS v2, generates one WAV in Kayla's voice
+- `run-voice-clone.bat` — Double-click runner for the test script
+- `xtts_runner.py` — Shared module: torchcodec block + XTTS load/synthesize helpers
+- `batch_narrate.py` — Step 4: narrates every `.mp4` in a directory using a per-video `.txt` script and ffmpeg-merges the audio onto the video
 - `BRIEF.md` — Full project brief with current state and next steps for Claude Code
 
 ## Paths on Kayla's machine
@@ -33,3 +35,19 @@ python voice-clone-notc.py
 Wait 5-15 min first run. If import fails: `pip install --user "tokenizers>=0.22.0" "huggingface-hub>=1.5.0"`
 
 See BRIEF.md for full details.
+
+## Step 4 — Batch narrate demo videos
+
+Once the test WAV sounds right, narrate a folder of demo videos. Put a `.txt` file
+next to each `.mp4` with the narration script (e.g. `lash-lift-demo.mp4` +
+`lash-lift-demo.txt`). Videos without a matching `.txt` are skipped.
+
+```
+python batch_narrate.py ^
+  --videos-dir "C:\Users\kayla\OneDrive\HOL Builder\hol-products" ^
+  --speaker   "C:\Users\kayla\OneDrive\Claude Folder For Agent\voice-samples\kayla-voice-reference.mp3" ^
+  --output-dir "C:\Users\kayla\OneDrive\HOL Builder\hol-products-narrated"
+```
+
+Requires `ffmpeg` on PATH. Output files: `<video>-narrated.mp4` plus the
+intermediate `<video>.wav` in `--output-dir`.
