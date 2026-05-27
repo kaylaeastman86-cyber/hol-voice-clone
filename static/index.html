@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HOL Voice</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>HOL Voice</h1>
+    <p>Clone any voice. Narrate any script. Optionally merge onto a video.</p>
+  </header>
+
+  <main>
+    <section id="voices-section">
+      <h2>1. Voice library</h2>
+      <p class="hint">Upload a clean 10-60s sample of the voice you want to clone (mp3, wav, m4a, flac, ogg).</p>
+      <form id="add-voice-form">
+        <label>Name
+          <input type="text" name="name" required placeholder="e.g. Kayla">
+        </label>
+        <label>Reference audio
+          <input type="file" name="file" accept="audio/*" required>
+        </label>
+        <button type="submit">Add voice</button>
+      </form>
+      <ul id="voices-list"></ul>
+    </section>
+
+    <section id="synth-section">
+      <h2>2. Generate</h2>
+      <form id="synth-form">
+        <label>Voice
+          <select id="voice-select" required></select>
+        </label>
+        <label>Script
+          <textarea id="text" rows="6" required
+            placeholder="What should the cloned voice say?"></textarea>
+        </label>
+        <label>Optional video to narrate
+          <input type="file" id="video" accept="video/*">
+          <span class="hint">If provided, the generated audio is merged onto the video with ffmpeg.</span>
+        </label>
+        <button type="submit" id="generate-btn">Generate</button>
+      </form>
+      <div id="status" class="hidden"></div>
+      <div id="result"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Running locally on your machine. No data leaves your PC.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
